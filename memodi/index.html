@@ -12,73 +12,126 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🐦‍⬛</text></svg>"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
   <body>
     <main>
-      <a class="back" href="/">← valdoh.com</a>
-
-      <img class="logo" src="/img/memodi-logo.png" alt="memodi" />
-
-      <p class="lede">
-        <strong>Memoria Distribuida</strong> — MCP server that gives Claude Code
-        persistent memory across workspaces, projects and machines. It saves
-        decisions, bugs and discoveries proactively and recalls them by keyword,
-        semantics or graph, with no extra LLM calls.
-      </p>
-
-      <h2>Install</h2>
-      <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install.sh | sh</code></pre>
-      <p class="note">
-        Then restart Claude Code and run <code>/memodi:start</code> in the folder
-        that holds your repos. That folder becomes a workspace, and every repo
-        under it shares its memory.
-      </p>
-
-      <h2>What does memodi do?</h2>
-
-      <div class="feature">
-        <h3>One memory for the whole product</h3>
-        <p>
-          Your product is not one repo — it's the API, the worker, the billing
-          service. Point memodi at the folder that holds them, once. From then
-          on the decision you made in <code>api/</code> is right there when
-          you're working in <code>billing/</code>.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>Pick up exactly where you left off</h3>
-        <p>
-          Close a session and the next one — tomorrow, or on your other machine
-          — opens with your pending work already on screen. The Monday "where
-          was I?" comes pre-answered.
-        </p>
-      </div>
-
-      <div class="feature">
-        <h3>It remembers the way you ask</h3>
-        <p>
-          By exact word, by idea ("didn't we solve something like this
-          before?"), or by connection ("what breaks if I touch this?"). And it
-          saves as you work, so you never have to remember to remember.
-        </p>
-      </div>
-
-      <footer>
-        <span
-          ><a href="https://github.com/iam-oov/memodi"
-            >github.com/iam-oov/memodi</a
+      <header class="header">
+        <div class="brand">
+          <h1 class="title">memodi</h1>
+          <p class="hud">
+            Memoria Distribuida
+            <span class="hud-muted">Persistent memory for Claude Code</span>
+          </p>
+        </div>
+        <div class="tools">
+          <a class="pill" href="/">
+            <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            valdoh.com
+          </a>
+          <span class="build"
+            >Build
+            <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
+              >@SHA@</a
+            ></span
           >
-          · MIT</span
-        >
-        <span class="sep" aria-hidden="true">🐦‍⬛</span>
-        <a
-          class="version"
-          href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
-          >@SHA@</a
-        >
-      </footer>
+        </div>
+      </header>
+
+      <div class="split">
+        <section class="panel" aria-labelledby="overview-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="overview-title">Overview</h2>
+            <span class="count">MIT</span>
+          </div>
+          <div class="panel-body">
+            <img
+              class="logo"
+              src="/img/memodi-logo.png"
+              alt="memodi logo: a crow on a branch beside a pixel heart"
+              width="1306"
+              height="539"
+            />
+            <p class="lede">
+              <strong>Memoria Distribuida</strong> — MCP server that gives Claude
+              Code persistent memory across workspaces, projects and machines. It
+              saves decisions, bugs and discoveries proactively and recalls them
+              by keyword, semantics or graph, with no extra LLM calls.
+            </p>
+            <ul class="chips">
+              <li class="chip k-language">Python</li>
+              <li class="chip k-ai">MCP</li>
+              <li class="chip k-data">PostgreSQL</li>
+              <li class="chip k-data">pgvector</li>
+            </ul>
+            <p class="links">
+              <a href="https://github.com/iam-oov/memodi">github.com/iam-oov/memodi</a>
+            </p>
+          </div>
+        </section>
+
+        <div class="stack">
+          <section class="panel" aria-labelledby="install-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="install-title">Install</h2>
+            </div>
+            <div class="panel-body">
+              <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install.sh | sh</code></pre>
+              <p class="note">
+                Then restart Claude Code and run <code>/memodi:start</code> in the
+                folder that holds your repos. That folder becomes a workspace, and
+                every repo under it shares its memory.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="features-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="features-title">What does memodi do?</h2>
+              <span class="count"><strong>03</strong> features</span>
+            </div>
+            <ol class="rows">
+              <li class="row">
+                <span class="num" aria-hidden="true">01</span>
+                <h3 class="row-title">One memory for the whole product</h3>
+                <p class="row-text">
+                  Your product is not one repo — it's the API, the worker, the
+                  billing service. Point memodi at the folder that holds them,
+                  once. From then on the decision you made in <code>api/</code> is
+                  right there when you're working in <code>billing/</code>.
+                </p>
+              </li>
+              <li class="row">
+                <span class="num" aria-hidden="true">02</span>
+                <h3 class="row-title">Pick up exactly where you left off</h3>
+                <p class="row-text">
+                  Close a session and the next one — tomorrow, or on your other
+                  machine — opens with your pending work already on screen. The
+                  Monday "where was I?" comes pre-answered.
+                </p>
+              </li>
+              <li class="row">
+                <span class="num" aria-hidden="true">03</span>
+                <h3 class="row-title">It remembers the way you ask</h3>
+                <p class="row-text">
+                  By exact word, by idea ("didn't we solve something like this
+                  before?"), or by connection ("what breaks if I touch this?").
+                  And it saves as you work, so you never have to remember to
+                  remember.
+                </p>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
     </main>
   </body>
 </html>

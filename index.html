@@ -12,106 +12,167 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🐦‍⬛</text></svg>"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
   <body>
     <main>
-      <h1>Hi, I'm Osvaldo</h1>
-      <p class="lede">
-        I build things with JavaScript, TypeScript and Python. Solving complex
-        problems in a simple way is my craft.
-        <a href="https://github.com/iam-oov">GitHub&nbsp;→</a>
-      </p>
+      <header class="header">
+        <div class="brand">
+          <h1 class="title">Hi, I'm Osvaldo</h1>
+          <p class="hud">
+            I build things with JavaScript, TypeScript and Python.
+            <span class="hud-muted"
+              >Solving complex problems in a simple way is my craft.</span
+            >
+          </p>
+        </div>
+        <div class="tools">
+          <a class="pill" href="https://github.com/iam-oov">
+            github.com/iam-oov
+            <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+          <span class="build"
+            >Build
+            <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
+              >@SHA@</a
+            ></span
+          >
+        </div>
+      </header>
 
-      <h2>Projects</h2>
-      <div class="grid">
-        <a class="card" href="/memodi/">
-          <h3>memodi</h3>
-          <p>
-            Persistent memory for Claude Code, shared across workspaces,
-            projects and machines.
-          </p>
-          <ul class="tags">
-            <li>Python</li>
-            <li>MCP</li>
-            <li>PostgreSQL</li>
-            <li>pgvector</li>
-          </ul>
-        </a>
-        <a class="card" href="/modalidad/">
-          <h3>modalidad 40</h3>
-          <p>
-            IMSS Ley 73 pension calculator — reads the official Constancia PDF
-            and compares Modalidad 40 scenarios, entirely in the browser.
-          </p>
-          <ul class="tags">
-            <li>JavaScript</li>
-            <li>PDF.js</li>
-            <li>jsPDF</li>
-          </ul>
-        </a>
-        <a class="card" href="https://github.com/iam-oov/talkbuddy">
-          <h3>TalkBuddy</h3>
-          <p>
-            Android app to practice spoken English with an AI partner —
-            hands-free voice conversation, with a silent correction card after
-            each turn.
-          </p>
-          <ul class="tags">
-            <li>Flutter</li>
-            <li>TypeScript</li>
-            <li>Claude</li>
-            <li>Azure Speech</li>
-          </ul>
-        </a>
-        <a class="card" href="https://cerebro.valdoh.com">
-          <h3>Cerebro</h3>
-          <p>
-            Lets an app's users request improvements: the owner approves each
-            one, Claude Code implements it, and the brain tests, builds and
-            publishes the new APK automatically.
-          </p>
-          <ul class="tags">
-            <li>Node.js</li>
-            <li>TypeScript</li>
-            <li>SQLite</li>
-            <li>Claude Code</li>
-          </ul>
-        </a>
-        <a class="card" href="https://bitacora.valdoh.com">
-          <h3>
-            Bitacora
-            <span class="badge" title="Owner-only: sign-in required">
-              <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-                <rect x="5" y="11" width="14" height="10" rx="2" />
-                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-              </svg>
-              private
-            </span>
-          </h3>
-          <p>
-            A searchable work log: a nightly AI agent writes up each workday,
-            and you can search the whole history by meaning, in Spanish or
-            English.
-          </p>
-          <ul class="tags">
-            <li>Node.js</li>
-            <li>TypeScript</li>
-            <li>PostgreSQL</li>
-            <li>pgvector</li>
-          </ul>
-        </a>
-      </div>
+      <section class="panel" aria-labelledby="projects-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="projects-title">Projects</h2>
+          <span class="count"><strong>05</strong> entries</span>
+        </div>
 
-      <footer>
-        <a href="https://github.com/iam-oov">github.com/iam-oov</a>
-        <span class="sep" aria-hidden="true">🐦‍⬛</span>
-        <a
-          class="version"
-          href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
-          >@SHA@</a
-        >
-      </footer>
+        <div class="grid">
+          <a class="work" href="/memodi/">
+            <h3 class="work-name"><span class="num" aria-hidden="true">01</span>memodi</h3>
+            <p class="work-desc">
+              Persistent memory for Claude Code, shared across workspaces,
+              projects and machines.
+            </p>
+            <ul class="chips">
+              <li class="chip k-language">Python</li>
+              <li class="chip k-ai">MCP</li>
+              <li class="chip k-data">PostgreSQL</li>
+              <li class="chip k-data">pgvector</li>
+            </ul>
+            <span class="dest"
+              >valdoh.com/memodi
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
+
+          <a class="work" href="/modalidad/">
+            <h3 class="work-name"><span class="num" aria-hidden="true">02</span>modalidad 40</h3>
+            <p class="work-desc">
+              IMSS Ley 73 pension calculator — reads the official Constancia PDF
+              and compares Modalidad 40 scenarios, entirely in the browser.
+            </p>
+            <ul class="chips">
+              <li class="chip k-language">JavaScript</li>
+              <li class="chip k-library">PDF.js</li>
+              <li class="chip k-library">jsPDF</li>
+            </ul>
+            <span class="dest"
+              >valdoh.com/modalidad
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
+
+          <a class="work" href="https://github.com/iam-oov/talkbuddy">
+            <h3 class="work-name"><span class="num" aria-hidden="true">03</span>TalkBuddy</h3>
+            <p class="work-desc">
+              Android app to practice spoken English with an AI partner —
+              hands-free voice conversation, with a silent correction card after
+              each turn.
+            </p>
+            <ul class="chips">
+              <li class="chip k-language">Flutter</li>
+              <li class="chip k-language">TypeScript</li>
+              <li class="chip k-ai">Claude</li>
+              <li class="chip k-ai">Azure Speech</li>
+            </ul>
+            <span class="dest"
+              >github.com/iam-oov/talkbuddy
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
+
+          <a class="work" href="https://cerebro.valdoh.com">
+            <h3 class="work-name"><span class="num" aria-hidden="true">04</span>Cerebro</h3>
+            <p class="work-desc">
+              Lets an app's users request improvements: the owner approves each
+              one, Claude Code implements it, and the brain tests, builds and
+              publishes the new APK automatically.
+            </p>
+            <ul class="chips">
+              <li class="chip k-runtime">Node.js</li>
+              <li class="chip k-language">TypeScript</li>
+              <li class="chip k-data">SQLite</li>
+              <li class="chip k-ai">Claude Code</li>
+            </ul>
+            <span class="dest"
+              >cerebro.valdoh.com
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
+
+          <a class="work" href="https://bitacora.valdoh.com">
+            <div class="work-top">
+              <h3 class="work-name"><span class="num" aria-hidden="true">05</span>Bitacora</h3>
+              <span class="private" title="Owner-only: sign-in required">
+                <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+                Private
+              </span>
+            </div>
+            <p class="work-desc">
+              A searchable work log: a nightly AI agent writes up each workday,
+              and you can search the whole history by meaning, in Spanish or
+              English.
+            </p>
+            <ul class="chips">
+              <li class="chip k-runtime">Node.js</li>
+              <li class="chip k-language">TypeScript</li>
+              <li class="chip k-data">PostgreSQL</li>
+              <li class="chip k-data">pgvector</li>
+            </ul>
+            <span class="dest"
+              >bitacora.valdoh.com
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
+
+          <div class="key">
+            <h3 class="key-title">Stack key</h3>
+            <ul class="chips">
+              <li class="chip k-language">Language</li>
+              <li class="chip k-runtime">Runtime</li>
+              <li class="chip k-data">Data</li>
+              <li class="chip k-ai">AI</li>
+              <li class="chip k-library">Library</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
