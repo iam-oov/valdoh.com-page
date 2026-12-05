@@ -29,6 +29,7 @@
 
 html {
   background: var(--ground);
+  scrollbar-color: var(--line-strong) var(--ground);
 }
 
 body {
@@ -492,6 +493,9 @@ p code {
 
 @media (max-width: 640px) {
   .tools {
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
   }
 }
