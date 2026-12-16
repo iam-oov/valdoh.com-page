@@ -1266,9 +1266,10 @@ p code,
 
 .crumbs {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 11px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1283,6 +1284,23 @@ p code,
   color: var(--accent);
 }
 
-.crumbs [aria-current] {
-  color: var(--text);
+.crumbs-sep {
+  font-size: 18px;
+  color: var(--line-strong);
+}
+
+@media (max-width: 640px) {
+  .memodi .home-header .title {
+    padding-right: 0;
+  }
+
+  .memodi .home-header .lang {
+    position: static;
+  }
+
+  .memodi .crumbs {
+    flex-wrap: nowrap;
+    gap: 10px;
+    font-size: 11px;
+  }
 }
