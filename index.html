@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
   <body>
+    <a class="skip" href="#grid">Skip to projects</a>
     <main>
       <header class="header">
         <div class="brand">
@@ -54,17 +55,19 @@
           <span class="count" role="status"><strong id="count">06</strong> entries</span>
         </div>
 
-        <div class="filter" role="group" aria-labelledby="filter-title">
-          <h3 class="filter-title" id="filter-title">Stack key</h3>
-          <div class="filter-options">
-            <div class="filter-row filter-all">
-              <button type="button" class="filter-btn" data-kind="all" aria-pressed="true"><span class="filter-name">All</span></button>
-            </div>
+        <details class="filter" id="filter" open>
+          <summary class="filter-title">
+            <svg class="icon chevron" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+            Filter by stack
+          </summary>
+          <div class="filter-options" role="group" aria-label="Filter by stack">
             <div class="filter-row k-language">
               <button type="button" class="filter-btn" data-kind="k-language" aria-pressed="false"><span class="filter-name">Language</span></button>
             </div>
-            <div class="filter-row k-runtime">
-              <button type="button" class="filter-btn" data-kind="k-runtime" aria-pressed="false"><span class="filter-name">Runtime</span></button>
+            <div class="filter-row k-platform">
+              <button type="button" class="filter-btn" data-kind="k-platform" aria-pressed="false"><span class="filter-name">Platform</span></button>
             </div>
             <div class="filter-row k-data">
               <button type="button" class="filter-btn" data-kind="k-data" aria-pressed="false"><span class="filter-name">Data</span></button>
@@ -73,9 +76,19 @@
               <button type="button" class="filter-btn" data-kind="k-ai" aria-pressed="false"><span class="filter-name">AI</span></button>
             </div>
             <div class="filter-row k-library">
-              <button type="button" class="filter-btn" data-kind="k-library" aria-pressed="false"><span class="filter-name">Library</span></button>
+              <button type="button" class="filter-btn" data-kind="k-library" aria-pressed="false"><span class="filter-name">Libraries &amp; APIs</span></button>
             </div>
           </div>
+        </details>
+
+        <div class="active-filter" id="active-filter" hidden>
+          <span class="active-text">Showing <strong id="active-label"></strong></span>
+          <button type="button" class="clear-btn" id="clear-filter">
+            Clear filter
+            <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
 
         <div class="grid" id="grid">
@@ -124,9 +137,10 @@
               each turn.
             </p>
             <ul class="chips">
-              <li class="chip k-language">Flutter</li>
+              <li class="chip k-language">Dart</li>
+              <li class="chip k-platform">Flutter</li>
               <li class="chip k-language">TypeScript</li>
-              <li class="chip k-ai">Claude</li>
+              <li class="chip k-ai">Claude API</li>
               <li class="chip k-ai">Azure Speech</li>
             </ul>
             <span class="dest"
@@ -144,7 +158,7 @@
               publishes the new APK automatically.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Node.js</li>
+              <li class="chip k-platform">Node.js</li>
               <li class="chip k-language">TypeScript</li>
               <li class="chip k-data">SQLite</li>
               <li class="chip k-ai">Claude Code</li>
@@ -173,7 +187,7 @@
               English.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Node.js</li>
+              <li class="chip k-platform">Node.js</li>
               <li class="chip k-language">TypeScript</li>
               <li class="chip k-data">PostgreSQL</li>
               <li class="chip k-data">pgvector</li>
@@ -193,7 +207,7 @@
               reply to a stalled terminal session from your phone.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Electron</li>
+              <li class="chip k-platform">Electron</li>
               <li class="chip k-language">TypeScript</li>
               <li class="chip k-library">Telegram Bot API</li>
             </ul>
@@ -209,8 +223,13 @@
     <script>
       const grid = document.getElementById("grid");
       const count = document.getElementById("count");
-      const bar = document.querySelector(".filter-options");
+      const filterBox = document.getElementById("filter");
+      const bar = filterBox.querySelector(".filter-options");
+      const activeBar = document.getElementById("active-filter");
+      const activeLabel = document.getElementById("active-label");
       const works = [...grid.querySelectorAll(".work")];
+      const ALL = { type: "all" };
+      const pad = (value) => String(value).padStart(2, "0");
       const chipsOf = (work) => [...work.querySelectorAll(".chip")];
       const chipMatches = (chip, filter) =>
         filter.type === "kind"
@@ -218,57 +237,54 @@
           : chip.textContent.trim() === filter.value;
       const workMatches = (work, filter) =>
         filter.type === "all" || chipsOf(work).some((chip) => chipMatches(chip, filter));
-
       const toolsOfKind = (kind) => [
         ...new Set(
-          [...grid.querySelectorAll(".chip." + kind)].map((chip) =>
-            chip.textContent.trim()
-          )
+          [...grid.querySelectorAll(".chip." + kind)].map((chip) => chip.textContent.trim())
         ),
       ];
-      const pad = (value) => String(value).padStart(2, "0");
+
+      if (!matchMedia("(min-width: 641px)").matches) filterBox.open = false;
 
       bar.querySelectorAll(".filter-row").forEach((row) => {
         const button = row.querySelector(".filter-btn");
         const kind = button.dataset.kind;
-        const total =
-          kind === "all"
-            ? works.length
-            : works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
+        const total = works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
         const badge = document.createElement("span");
         badge.className = "filter-count";
         badge.textContent = pad(total);
         button.querySelector(".filter-name").append(badge);
+        if (total === works.length) {
+          button.disabled = true;
+          button.title = "Every project uses one";
+          row.classList.add("is-total");
+        }
 
         const tools = document.createElement("div");
         tools.className = "filter-tools";
-        if (kind === "all") {
-          tools.textContent = "Every project";
-        } else {
-          toolsOfKind(kind).forEach((tool) => {
-            const toolButton = document.createElement("button");
-            toolButton.type = "button";
-            toolButton.className = "tool-btn";
-            toolButton.dataset.tool = tool;
-            toolButton.setAttribute("aria-pressed", "false");
-            toolButton.textContent = tool;
-            tools.append(toolButton);
-          });
-        }
+        toolsOfKind(kind).forEach((tool) => {
+          const toolButton = document.createElement("button");
+          toolButton.type = "button";
+          toolButton.className = "tool-btn";
+          toolButton.dataset.tool = tool;
+          toolButton.setAttribute("aria-pressed", "false");
+          toolButton.textContent = tool;
+          tools.append(toolButton);
+        });
         row.append(tools);
       });
 
-      const filterOf = (button) => {
-        if (button.dataset.tool) return { type: "tool", value: button.dataset.tool };
-        if (button.dataset.kind === "all") return { type: "all" };
-        return { type: "kind", value: button.dataset.kind };
-      };
+      const filterOf = (button) =>
+        button.dataset.tool
+          ? { type: "tool", value: button.dataset.tool }
+          : { type: "kind", value: button.dataset.kind };
+      const labelOf = (filter) =>
+        filter.type === "tool"
+          ? filter.value
+          : bar.querySelector(`[data-kind="${filter.value}"] .filter-name`).firstChild.textContent;
       const isActive = (button, filter) =>
-        filter.type === "all"
-          ? button.dataset.kind === "all"
-          : filter.type === "kind"
-            ? button.dataset.kind === filter.value
-            : button.dataset.tool === filter.value;
+        filter.type === "kind"
+          ? button.dataset.kind === filter.value
+          : filter.type === "tool" && button.dataset.tool === filter.value;
 
       const apply = (filter) => {
         let visible = 0;
@@ -277,13 +293,12 @@
           work.hidden = !match;
           if (match) visible += 1;
           chipsOf(work).forEach((chip) =>
-            chip.classList.toggle(
-              "dim",
-              filter.type !== "all" && !chipMatches(chip, filter)
-            )
+            chip.classList.toggle("dim", filter.type !== "all" && !chipMatches(chip, filter))
           );
         });
         count.textContent = pad(visible);
+        activeBar.hidden = filter.type === "all";
+        if (filter.type !== "all") activeLabel.textContent = `${pad(visible)} · ${labelOf(filter)}`;
         bar.querySelectorAll("button").forEach((button) =>
           button.setAttribute("aria-pressed", String(isActive(button, filter)))
         );
@@ -292,10 +307,15 @@
       bar.addEventListener("click", (event) => {
         const row = event.target.closest(".filter-row");
         if (!row) return;
-        const button =
-          event.target.closest(".tool-btn") || row.querySelector(".filter-btn");
+        const button = event.target.closest(".tool-btn") || row.querySelector(".filter-btn");
+        if (button.disabled) return;
         const pressed = button.getAttribute("aria-pressed") === "true";
-        apply(pressed ? { type: "all" } : filterOf(button));
+        apply(pressed ? ALL : filterOf(button));
+      });
+
+      document.getElementById("clear-filter").addEventListener("click", () => apply(ALL));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !activeBar.hidden) apply(ALL);
       });
     </script>
   </body>
