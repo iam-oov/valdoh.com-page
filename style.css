@@ -120,6 +120,15 @@ main {
   color: var(--accent);
 }
 
+.role {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
 .hud {
   margin: 0;
   font-size: 11px;
