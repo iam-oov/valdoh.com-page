@@ -8,6 +8,7 @@ memodi/index.html                   project detail page
 screen-freeze-detector/index.html   project detail page
 style.css                           shared styles
 project-page.js                     detail pages: EN/ES switch, install tabs, copy buttons
+site-header.js                      <site-header> custom element: title, breadcrumb, EN/ES switch
 site-footer.js                      <site-footer> custom element shared by every page
 img/                                assets
 deploy/                             systemd unit for the server
@@ -15,8 +16,9 @@ deploy/                             systemd unit for the server
 
 Adding a project is pasting one `<article class="work">` block into the grid in `index.html`.
 A detail page is `<project>/index.html` with `<body class="project">`, its Spanish strings in a
-`<script type="application/json" id="i18n-es">` block, and `/project-page.js` plus
-`/site-footer.js` loaded at the end. Add the new path to the stamp and check lists in
+`<script type="application/json" id="i18n-es">` block, a `<site-header page-title="…">` whose
+`slot="brand"` and `slot="tools"` children add the subtitle and the pills, and
+`/site-header.js`, `/project-page.js` and `/site-footer.js` loaded at the end, in that order. Add the new path to the stamp and check lists in
 `.github/workflows/deploy.yml`.
 
 ## Local preview

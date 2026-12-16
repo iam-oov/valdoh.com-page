@@ -63,3 +63,34 @@ document.querySelectorAll(".copy-btn").forEach((button) =>
 );
 
 setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
+
+const header = document.querySelector(".header");
+const spacer = document.createElement("div");
+header.before(spacer);
+let fullHeight = header.offsetHeight;
+
+const placeBar = () => {
+  const main = document.querySelector("main");
+  const style = getComputedStyle(main);
+  const box = main.getBoundingClientRect();
+  const left = box.left + parseFloat(style.paddingLeft);
+  const width = box.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  header.style.setProperty("--bar-left", `${left}px`);
+  header.style.setProperty("--bar-width", `${width}px`);
+};
+
+const syncHeader = () => {
+  const stuck = header.classList.contains("is-stuck");
+  if (!stuck) fullHeight = header.offsetHeight;
+  const shouldStick = window.scrollY > fullHeight;
+  if (shouldStick === stuck) return;
+  spacer.style.height = shouldStick ? `${fullHeight}px` : "";
+  header.classList.toggle("is-stuck", shouldStick);
+  if (shouldStick) placeBar();
+};
+
+window.addEventListener("scroll", syncHeader, { passive: true });
+window.addEventListener("resize", () => {
+  if (header.classList.contains("is-stuck")) placeBar();
+});
+syncHeader();

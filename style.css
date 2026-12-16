@@ -1315,6 +1315,7 @@ p code,
   }
 }
 
+site-header,
 site-footer {
   display: block;
 }
@@ -1391,4 +1392,82 @@ site-footer {
 
 .count a:hover {
   color: var(--accent);
+}
+
+.project .header.is-stuck {
+  position: fixed;
+  top: 0;
+  left: var(--bar-left);
+  z-index: 4;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--bar-width);
+  padding: 10px 0;
+  background: var(--ground);
+  box-shadow: 0 8px 16px -12px #000;
+  animation: bar-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project .header.is-stuck .role,
+.project .header.is-stuck .origin,
+.project .header.is-stuck .pills {
+  display: none;
+}
+
+.project .header.is-stuck .title {
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+.project .header.is-stuck .crumbs {
+  flex-wrap: nowrap;
+}
+
+.project .header.is-stuck .lang {
+  position: static;
+  min-height: 36px;
+}
+
+.project .header.is-stuck .lang-btn {
+  min-height: 24px;
+}
+
+@keyframes bar-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project .header.is-stuck {
+    animation: none;
+  }
+}
+
+.project .header.is-stuck .brand,
+.project .header.is-stuck .crumbs {
+  flex: 1;
+  min-width: 0;
+}
+
+.project .header.is-stuck .title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .project .header.is-stuck {
+    gap: 12px;
+  }
+
+  .project .header.is-stuck .title {
+    font-size: 15px;
+  }
+
+  .project .header.is-stuck .crumbs a,
+  .project .header.is-stuck .crumbs-sep {
+    display: none;
+  }
 }
