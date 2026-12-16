@@ -6,7 +6,7 @@
     <title>Osvaldo Hinojosa</title>
     <meta
       name="description"
-      content="Projects by Osvaldo Hinojosa — JavaScript, TypeScript and Python."
+      content="Osvaldo Hinojosa — Software Engineer building AI agents and developer tools."
     />
     <link
       rel="icon"
@@ -20,230 +20,427 @@
     />
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
-  <body>
+  <body class="home">
+    <a class="skip" href="#grid" data-i18n="skip">Skip to projects</a>
     <main>
-      <header class="header">
+      <header class="header home-header">
         <div class="brand">
-          <h1 class="title">Hi, I'm Osvaldo</h1>
-          <p class="hud">
-            I build things with JavaScript, TypeScript and Python.
-            <span class="hud-muted"
-              >Solving complex problems in a simple way is my craft.</span
-            >
-          </p>
+          <h1 class="title">Osvaldo Hinojosa</h1>
+          <p class="role" data-i18n="role">Software Engineer · AI Agents &amp; Developer Tools</p>
         </div>
         <div class="tools">
-          <a class="pill" href="https://github.com/iam-oov">
-            github.com/iam-oov
-            <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <path d="M7 17 17 7M8 7h9v9" />
-            </svg>
-          </a>
-          <span class="build"
-            >Build
-            <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
-              >@SHA@</a
-            ></span
-          >
+          <div class="pills">
+            <div class="lang" role="group" aria-label="Language">
+              <svg class="icon lang-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+              </svg>
+              <span class="lang-track">
+                <span class="lang-thumb" aria-hidden="true"></span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+              </span>
+            </div>
+            <a class="pill" href="mailto:osvaldo.javier14@gmail.com">
+              <span data-i18n="email">Email</span>
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+            </a>
+            <a class="pill" href="https://www.linkedin.com/in/osvaldohino/">
+              LinkedIn
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+            <a class="pill" href="https://github.com/iam-oov">
+              GitHub
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
         </div>
       </header>
 
       <section class="panel" aria-labelledby="projects-title">
         <div class="panel-head">
-          <h2 class="panel-title" id="projects-title">Projects</h2>
-          <span class="count"><strong id="count">06</strong> entries</span>
+          <h2 class="panel-title" id="projects-title" data-i18n="projects">Projects</h2>
+          <span class="count" role="status"><strong id="count">06</strong> <span data-i18n="entries">entries</span></span>
         </div>
 
-        <div class="filter" role="group" aria-labelledby="filter-title">
-          <h3 class="filter-title" id="filter-title">
-            Stack key <span class="filter-hint">Click to filter</span>
-          </h3>
-          <div class="filter-options">
-            <button type="button" class="filter-btn filter-all" data-kind="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn k-language" data-kind="k-language" aria-pressed="false">Language</button>
-            <button type="button" class="filter-btn k-runtime" data-kind="k-runtime" aria-pressed="false">Runtime</button>
-            <button type="button" class="filter-btn k-data" data-kind="k-data" aria-pressed="false">Data</button>
-            <button type="button" class="filter-btn k-ai" data-kind="k-ai" aria-pressed="false">AI</button>
-            <button type="button" class="filter-btn k-library" data-kind="k-library" aria-pressed="false">Library</button>
+        <div class="panel-split">
+        <details class="filter" id="filter" open>
+          <summary class="filter-title">
+            <svg class="icon chevron" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+            <span data-i18n="filter">Filter by stack</span>
+          </summary>
+          <div class="filter-options" role="group" aria-label="Filter by stack">
+            <div class="filter-row filter-all">
+              <button type="button" class="filter-btn" data-kind="all" aria-pressed="true"><span class="filter-name"><span data-i18n="cat.all">All</span></span></button>
+            </div>
+            <div class="filter-row k-language">
+              <button type="button" class="filter-btn" data-kind="k-language" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.language">Language</span></span></button>
+            </div>
+            <div class="filter-row k-platform">
+              <button type="button" class="filter-btn" data-kind="k-platform" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.platform">Platform</span></span></button>
+            </div>
+            <div class="filter-row k-data">
+              <button type="button" class="filter-btn" data-kind="k-data" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.data">Data</span></span></button>
+            </div>
+            <div class="filter-row k-ai">
+              <button type="button" class="filter-btn" data-kind="k-ai" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.ai">AI</span></span></button>
+            </div>
+            <div class="filter-row k-library">
+              <button type="button" class="filter-btn" data-kind="k-library" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.library">Libraries &amp; APIs</span></span></button>
+            </div>
           </div>
+        </details>
+
+        <div class="results">
+        <div class="active-filter" id="active-filter" hidden>
+          <span class="active-text"><span data-i18n="showing">Showing</span> <strong id="active-label"></strong></span>
+          <button type="button" class="clear-btn" id="clear-filter">
+            <span data-i18n="clear">Clear filter</span>
+            <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
         </div>
 
         <div class="grid" id="grid">
-          <a class="work" href="/memodi/">
-            <h3 class="work-name"><span class="num" aria-hidden="true">01</span>memodi</h3>
-            <p class="work-desc">
+          <article class="work">
+            <h3 class="work-name"><span class="num" aria-hidden="true">01</span><a class="work-link" href="/memodi/">memodi</a></h3>
+            <p class="work-desc" data-i18n="desc.memodi">
               Persistent memory for Claude Code, shared across workspaces,
               projects and machines.
             </p>
             <ul class="chips">
-              <li class="chip k-language">Python</li>
-              <li class="chip k-ai">MCP</li>
-              <li class="chip k-data">PostgreSQL</li>
-              <li class="chip k-data">pgvector</li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">Python</button></li>
+              <li><button type="button" class="chip k-ai" aria-pressed="false">MCP</button></li>
+              <li><button type="button" class="chip k-data" aria-pressed="false">PostgreSQL</button></li>
+              <li><button type="button" class="chip k-data" aria-pressed="false">pgvector</button></li>
             </ul>
             <span class="dest"
               >valdoh.com/memodi
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
 
-          <a class="work" href="/modalidad/">
-            <h3 class="work-name"><span class="num" aria-hidden="true">02</span>modalidad 40</h3>
-            <p class="work-desc">
+          <article class="work">
+            <h3 class="work-name"><span class="num" aria-hidden="true">02</span><a class="work-link" href="/modalidad/">modalidad 40</a></h3>
+            <p class="work-desc" data-i18n="desc.modalidad">
               IMSS Ley 73 pension calculator — reads the official Constancia PDF
               and compares Modalidad 40 scenarios, entirely in the browser.
             </p>
             <ul class="chips">
-              <li class="chip k-language">JavaScript</li>
-              <li class="chip k-library">PDF.js</li>
-              <li class="chip k-library">jsPDF</li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">JavaScript</button></li>
+              <li><button type="button" class="chip k-library" aria-pressed="false">PDF.js</button></li>
+              <li><button type="button" class="chip k-library" aria-pressed="false">jsPDF</button></li>
             </ul>
             <span class="dest"
               >valdoh.com/modalidad
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
 
-          <a class="work" href="https://github.com/iam-oov/talkbuddy">
-            <h3 class="work-name"><span class="num" aria-hidden="true">03</span>TalkBuddy</h3>
-            <p class="work-desc">
+          <article class="work">
+            <h3 class="work-name"><span class="num" aria-hidden="true">03</span><a class="work-link" href="https://github.com/iam-oov/talkbuddy">TalkBuddy</a></h3>
+            <p class="work-desc" data-i18n="desc.talkbuddy">
               Android app to practice spoken English with an AI partner —
               hands-free voice conversation, with a silent correction card after
               each turn.
             </p>
             <ul class="chips">
-              <li class="chip k-language">Flutter</li>
-              <li class="chip k-language">TypeScript</li>
-              <li class="chip k-ai">Claude</li>
-              <li class="chip k-ai">Azure Speech</li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">Dart</button></li>
+              <li><button type="button" class="chip k-platform" aria-pressed="false">Flutter</button></li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">TypeScript</button></li>
+              <li><button type="button" class="chip k-ai" aria-pressed="false">Claude API</button></li>
+              <li><button type="button" class="chip k-ai" aria-pressed="false">Azure Speech</button></li>
             </ul>
             <span class="dest"
               >github.com/iam-oov/talkbuddy
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
 
-          <a class="work" href="https://cerebro.valdoh.com">
-            <h3 class="work-name"><span class="num" aria-hidden="true">04</span>Cerebro</h3>
-            <p class="work-desc">
+          <article class="work">
+            <h3 class="work-name"><span class="num" aria-hidden="true">04</span><a class="work-link" href="https://cerebro.valdoh.com">Cerebro</a></h3>
+            <p class="work-desc" data-i18n="desc.cerebro">
               Lets an app's users request improvements: the owner approves each
               one, Claude Code implements it, and the brain tests, builds and
               publishes the new APK automatically.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Node.js</li>
-              <li class="chip k-language">TypeScript</li>
-              <li class="chip k-data">SQLite</li>
-              <li class="chip k-ai">Claude Code</li>
+              <li><button type="button" class="chip k-platform" aria-pressed="false">Node.js</button></li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">TypeScript</button></li>
+              <li><button type="button" class="chip k-data" aria-pressed="false">SQLite</button></li>
+              <li><button type="button" class="chip k-ai" aria-pressed="false">Claude Code</button></li>
             </ul>
             <span class="dest"
               >cerebro.valdoh.com
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
 
-          <a class="work" href="https://bitacora.valdoh.com">
+          <article class="work">
             <div class="work-top">
-              <h3 class="work-name"><span class="num" aria-hidden="true">05</span>Bitacora</h3>
-              <span class="private" title="Owner-only: sign-in required">
+              <h3 class="work-name"><span class="num" aria-hidden="true">05</span><a class="work-link" href="https://bitacora.valdoh.com">Bitacora</a></h3>
+              <span class="private">
                 <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
                   <rect x="5" y="11" width="14" height="10" />
                   <path d="M8 11V7a4 4 0 0 1 8 0v4" />
                 </svg>
-                Private
+                <span data-i18n="private">Private · sign-in required</span>
               </span>
             </div>
-            <p class="work-desc">
+            <p class="work-desc" data-i18n="desc.bitacora">
               A searchable work log: a nightly AI agent writes up each workday,
               and you can search the whole history by meaning, in Spanish or
               English.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Node.js</li>
-              <li class="chip k-language">TypeScript</li>
-              <li class="chip k-data">PostgreSQL</li>
-              <li class="chip k-data">pgvector</li>
+              <li><button type="button" class="chip k-platform" aria-pressed="false">Node.js</button></li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">TypeScript</button></li>
+              <li><button type="button" class="chip k-data" aria-pressed="false">PostgreSQL</button></li>
+              <li><button type="button" class="chip k-data" aria-pressed="false">pgvector</button></li>
             </ul>
             <span class="dest"
               >bitacora.valdoh.com
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
 
-          <a class="work" href="https://github.com/iam-oov/screen-freeze-detector">
-            <h3 class="work-name"><span class="num" aria-hidden="true">06</span>Screen Freeze Detector</h3>
-            <p class="work-desc">
+          <article class="work">
+            <h3 class="work-name"><span class="num" aria-hidden="true">06</span><a class="work-link" href="https://github.com/iam-oov/screen-freeze-detector">Screen Freeze Detector</a></h3>
+            <p class="work-desc" data-i18n="desc.sfd">
               Desktop app that watches regions of your screen and alerts you
               when one stops changing — with Telegram as a remote control to
               reply to a stalled terminal session from your phone.
             </p>
             <ul class="chips">
-              <li class="chip k-runtime">Electron</li>
-              <li class="chip k-language">TypeScript</li>
-              <li class="chip k-library">Telegram Bot API</li>
+              <li><button type="button" class="chip k-platform" aria-pressed="false">Electron</button></li>
+              <li><button type="button" class="chip k-language" aria-pressed="false">TypeScript</button></li>
+              <li><button type="button" class="chip k-library" aria-pressed="false">Telegram Bot API</button></li>
             </ul>
             <span class="dest"
               >github.com/iam-oov/screen-freeze-detector
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
-          </a>
+          </article>
+        </div>
+        </div>
         </div>
       </section>
+
+      <footer class="contact" aria-labelledby="contact-title">
+        <p class="contact-line">
+          <span class="contact-title" id="contact-title" data-i18n="contact">Get in touch</span>
+          <a href="mailto:osvaldo.javier14@gmail.com">osvaldo.javier14@gmail.com</a>
+          <a href="https://www.linkedin.com/in/osvaldohino/">LinkedIn</a>
+          <a href="https://github.com/iam-oov">GitHub</a>
+        </p>
+        <p class="contact-note" data-i18n="agents">I run my agents with Orca, alongside Claude Code and Antigravity CLI.</p>
+        <span class="build"
+          >Build
+          <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@">@SHA@</a></span
+        >
+      </footer>
     </main>
     <script>
       const grid = document.getElementById("grid");
       const count = document.getElementById("count");
+      const filterBox = document.getElementById("filter");
+      const bar = filterBox.querySelector(".filter-options");
+      const activeBar = document.getElementById("active-filter");
+      const activeLabel = document.getElementById("active-label");
       const works = [...grid.querySelectorAll(".work")];
-      const buttons = [...document.querySelectorAll(".filter-btn")];
-      const kindsOf = (work) =>
-        new Set([...work.querySelectorAll(".chip")].flatMap((chip) =>
-          [...chip.classList].filter((name) => name.startsWith("k-"))
-        ));
-      const workKinds = new Map(works.map((work) => [work, kindsOf(work)]));
+      const ALL = { type: "all" };
+      const pad = (value) => String(value).padStart(2, "0");
+      const chipsOf = (work) => [...work.querySelectorAll(".chip")];
+      const chipMatches = (chip, filter) =>
+        filter.type === "kind"
+          ? chip.classList.contains(filter.value)
+          : chip.textContent.trim() === filter.value;
+      const workMatches = (work, filter) =>
+        filter.type === "all" || chipsOf(work).some((chip) => chipMatches(chip, filter));
+      const toolsOfKind = (kind) => [
+        ...new Set(
+          [...grid.querySelectorAll(".chip." + kind)].map((chip) => chip.textContent.trim())
+        ),
+      ];
 
-      buttons.forEach((button) => {
+      const ES = {
+        role: "Ingeniero de software · Agentes de IA y herramientas para desarrolladores",
+        email: "Correo",
+        skip: "Ir a los proyectos",
+        projects: "Proyectos",
+        entries: "entradas",
+        filter: "Filtrar por tecnología",
+        "cat.all": "Todos",
+        "cat.language": "Lenguaje",
+        "cat.platform": "Plataforma",
+        "cat.data": "Datos",
+        "cat.ai": "IA",
+        "cat.library": "Librerías y APIs",
+        showing: "Mostrando",
+        clear: "Quitar filtro",
+        private: "Privado · requiere iniciar sesión",
+        contact: "Contacto",
+        agents: "Uso Orca para mis agentes, junto con Claude Code y Antigravity CLI.",
+        "desc.memodi":
+          "Memoria persistente para Claude Code, compartida entre espacios de trabajo, proyectos y máquinas.",
+        "desc.modalidad":
+          "Calculadora de pensión IMSS Ley 73: lee la Constancia oficial en PDF y compara escenarios de Modalidad 40, todo dentro del navegador.",
+        "desc.talkbuddy":
+          "App de Android para practicar inglés hablado con un compañero de IA: conversación por voz sin usar las manos, con una tarjeta de corrección discreta después de cada turno.",
+        "desc.cerebro":
+          "Permite que los usuarios de una app pidan mejoras: el dueño aprueba cada una, Claude Code la implementa y el cerebro prueba, compila y publica el nuevo APK automáticamente.",
+        "desc.bitacora":
+          "Una bitácora de trabajo con búsqueda: un agente de IA nocturno resume cada día laboral y puedes buscar en todo el historial por significado, en español o en inglés.",
+        "desc.sfd":
+          "App de escritorio que vigila zonas de tu pantalla y te avisa cuando una deja de cambiar, con Telegram como control remoto para responder desde el teléfono a una sesión de terminal detenida.",
+        meta: "Osvaldo Hinojosa — Ingeniero de software que construye agentes de IA y herramientas para desarrolladores.",
+      };
+      const translatable = [...document.querySelectorAll("[data-i18n]")];
+      const metaDescription = document.querySelector('meta[name="description"]');
+      const EN = {
+        ...Object.fromEntries(translatable.map((el) => [el.dataset.i18n, el.textContent.trim()])),
+        meta: metaDescription.content,
+      };
+      const dictionaries = { en: EN, es: ES };
+      let lang = "en";
+      const t = (key) => dictionaries[lang][key];
+
+      const wide = matchMedia("(min-width: 641px)");
+      const summary = filterBox.querySelector("summary");
+      const syncFilterBox = () => {
+        if (wide.matches) filterBox.open = true;
+        summary.tabIndex = wide.matches ? -1 : 0;
+      };
+      filterBox.open = wide.matches;
+      syncFilterBox();
+      wide.addEventListener("change", syncFilterBox);
+      filterBox.querySelector("summary").addEventListener("click", (event) => {
+        if (wide.matches) event.preventDefault();
+      });
+
+      bar.querySelectorAll(".filter-row").forEach((row) => {
+        const button = row.querySelector(".filter-btn");
         const kind = button.dataset.kind;
         const total =
           kind === "all"
             ? works.length
-            : works.filter((work) => workKinds.get(work).has(kind)).length;
+            : works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
         const badge = document.createElement("span");
         badge.className = "filter-count";
-        badge.textContent = String(total).padStart(2, "0");
-        button.append(badge);
+        badge.textContent = pad(total);
+        button.querySelector(".filter-name").append(badge);
+
+        if (kind === "all") return;
+        const tools = document.createElement("div");
+        tools.className = "filter-tools";
+        toolsOfKind(kind).forEach((tool) => {
+          const toolButton = document.createElement("button");
+          toolButton.type = "button";
+          toolButton.className = "tool-btn";
+          toolButton.dataset.tool = tool;
+          toolButton.setAttribute("aria-pressed", "false");
+          toolButton.textContent = tool;
+          tools.append(toolButton);
+        });
+        row.append(tools);
       });
 
-      const apply = (kind) => {
+      const filterOf = (button) => {
+        if (button.dataset.tool) return { type: "tool", value: button.dataset.tool };
+        if (button.dataset.kind === "all") return ALL;
+        return { type: "kind", value: button.dataset.kind };
+      };
+      const labelOf = (filter) =>
+        filter.type === "tool"
+          ? filter.value
+          : bar.querySelector(`[data-kind="${filter.value}"] .filter-name`).firstChild.textContent;
+      const isActive = (button, filter) =>
+        filter.type === "all"
+          ? button.dataset.kind === "all"
+          : filter.type === "kind"
+          ? button.dataset.kind === filter.value
+          : filter.type === "tool" && button.dataset.tool === filter.value;
+
+      const apply = (filter) => {
+        current = filter;
         let visible = 0;
         works.forEach((work) => {
-          const match = kind === "all" || workKinds.get(work).has(kind);
+          const match = workMatches(work, filter);
           work.hidden = !match;
           if (match) visible += 1;
-          work.querySelectorAll(".chip").forEach((chip) => {
-            chip.classList.toggle(
-              "dim",
-              kind !== "all" && !chip.classList.contains(kind)
-            );
-          });
+          chipsOf(work).forEach((chip) =>
+            chip.classList.toggle("dim", filter.type !== "all" && !chipMatches(chip, filter))
+          );
         });
-        count.textContent = String(visible).padStart(2, "0");
-        buttons.forEach((button) =>
-          button.setAttribute("aria-pressed", String(button.dataset.kind === kind))
+        count.textContent = pad(visible);
+        activeBar.hidden = filter.type === "all";
+        if (filter.type !== "all") activeLabel.textContent = `${pad(visible)} · ${labelOf(filter)}`;
+        bar.querySelectorAll("button").forEach((button) =>
+          button.setAttribute("aria-pressed", String(isActive(button, filter)))
+        );
+        grid.querySelectorAll(".chip").forEach((chip) =>
+          chip.setAttribute(
+            "aria-pressed",
+            String(filter.type === "tool" && chip.textContent.trim() === filter.value)
+          )
         );
       };
 
-      buttons.forEach((button) =>
-        button.addEventListener("click", () => {
-          const pressed = button.getAttribute("aria-pressed") === "true";
-          apply(pressed ? "all" : button.dataset.kind);
-        })
-      );
+      bar.addEventListener("click", (event) => {
+        const row = event.target.closest(".filter-row");
+        if (!row) return;
+        const button = event.target.closest(".tool-btn") || row.querySelector(".filter-btn");
+        const pressed = button.getAttribute("aria-pressed") === "true";
+        apply(pressed ? ALL : filterOf(button));
+      });
+
+      let current = ALL;
+      const setLanguage = (next) => {
+        lang = next;
+        document.documentElement.lang = next;
+        translatable.forEach((el) => (el.textContent = t(el.dataset.i18n)));
+        metaDescription.content = t("meta");
+        document.querySelectorAll(".lang-btn").forEach((button) =>
+          button.setAttribute("aria-pressed", String(button.dataset.lang === next))
+        );
+        localStorage.setItem("lang", next);
+        apply(current);
+      };
+
+      document.querySelector(".lang").addEventListener("click", (event) => {
+        const button = event.target.closest(".lang-btn");
+        if (button) setLanguage(button.dataset.lang);
+      });
+
+      grid.addEventListener("click", (event) => {
+        const chip = event.target.closest(".chip");
+        if (!chip) return;
+        const tool = chip.textContent.trim();
+        apply(current.type === "tool" && current.value === tool ? ALL : { type: "tool", value: tool });
+      });
+
+      document.getElementById("clear-filter").addEventListener("click", () => apply(ALL));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !activeBar.hidden) apply(ALL);
+      });
+
+      setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
     </script>
   </body>
 </html>
