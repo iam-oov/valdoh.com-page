@@ -1335,3 +1335,16 @@ site-footer {
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+
+.origin {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.origin b {
+  font-weight: 500;
+  color: var(--accent);
+}
