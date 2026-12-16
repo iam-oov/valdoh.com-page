@@ -55,16 +55,26 @@
         </div>
 
         <div class="filter" role="group" aria-labelledby="filter-title">
-          <h3 class="filter-title" id="filter-title">
-            Stack key <span class="filter-hint">Click to filter</span>
-          </h3>
+          <h3 class="filter-title" id="filter-title">Stack key</h3>
           <div class="filter-options">
-            <button type="button" class="filter-btn filter-all" data-kind="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn k-language" data-kind="k-language" aria-pressed="false">Language</button>
-            <button type="button" class="filter-btn k-runtime" data-kind="k-runtime" aria-pressed="false">Runtime</button>
-            <button type="button" class="filter-btn k-data" data-kind="k-data" aria-pressed="false">Data</button>
-            <button type="button" class="filter-btn k-ai" data-kind="k-ai" aria-pressed="false">AI</button>
-            <button type="button" class="filter-btn k-library" data-kind="k-library" aria-pressed="false">Library</button>
+            <div class="filter-row filter-all">
+              <button type="button" class="filter-btn" data-kind="all" aria-pressed="true"><span class="filter-name">All</span></button>
+            </div>
+            <div class="filter-row k-language">
+              <button type="button" class="filter-btn" data-kind="k-language" aria-pressed="false"><span class="filter-name">Language</span></button>
+            </div>
+            <div class="filter-row k-runtime">
+              <button type="button" class="filter-btn" data-kind="k-runtime" aria-pressed="false"><span class="filter-name">Runtime</span></button>
+            </div>
+            <div class="filter-row k-data">
+              <button type="button" class="filter-btn" data-kind="k-data" aria-pressed="false"><span class="filter-name">Data</span></button>
+            </div>
+            <div class="filter-row k-ai">
+              <button type="button" class="filter-btn" data-kind="k-ai" aria-pressed="false"><span class="filter-name">AI</span></button>
+            </div>
+            <div class="filter-row k-library">
+              <button type="button" class="filter-btn" data-kind="k-library" aria-pressed="false"><span class="filter-name">Library</span></button>
+            </div>
           </div>
         </div>
 
@@ -199,51 +209,94 @@
     <script>
       const grid = document.getElementById("grid");
       const count = document.getElementById("count");
+      const bar = document.querySelector(".filter-options");
       const works = [...grid.querySelectorAll(".work")];
-      const buttons = [...document.querySelectorAll(".filter-btn")];
-      const kindsOf = (work) =>
-        new Set([...work.querySelectorAll(".chip")].flatMap((chip) =>
-          [...chip.classList].filter((name) => name.startsWith("k-"))
-        ));
-      const workKinds = new Map(works.map((work) => [work, kindsOf(work)]));
+      const chipsOf = (work) => [...work.querySelectorAll(".chip")];
+      const chipMatches = (chip, filter) =>
+        filter.type === "kind"
+          ? chip.classList.contains(filter.value)
+          : chip.textContent.trim() === filter.value;
+      const workMatches = (work, filter) =>
+        filter.type === "all" || chipsOf(work).some((chip) => chipMatches(chip, filter));
 
-      buttons.forEach((button) => {
+      const toolsOfKind = (kind) => [
+        ...new Set(
+          [...grid.querySelectorAll(".chip." + kind)].map((chip) =>
+            chip.textContent.trim()
+          )
+        ),
+      ];
+      const pad = (value) => String(value).padStart(2, "0");
+
+      bar.querySelectorAll(".filter-row").forEach((row) => {
+        const button = row.querySelector(".filter-btn");
         const kind = button.dataset.kind;
         const total =
           kind === "all"
             ? works.length
-            : works.filter((work) => workKinds.get(work).has(kind)).length;
+            : works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
         const badge = document.createElement("span");
         badge.className = "filter-count";
-        badge.textContent = String(total).padStart(2, "0");
-        button.append(badge);
+        badge.textContent = pad(total);
+        button.querySelector(".filter-name").append(badge);
+
+        const tools = document.createElement("div");
+        tools.className = "filter-tools";
+        if (kind === "all") {
+          tools.textContent = "Every project";
+        } else {
+          toolsOfKind(kind).forEach((tool) => {
+            const toolButton = document.createElement("button");
+            toolButton.type = "button";
+            toolButton.className = "tool-btn";
+            toolButton.dataset.tool = tool;
+            toolButton.setAttribute("aria-pressed", "false");
+            toolButton.textContent = tool;
+            tools.append(toolButton);
+          });
+        }
+        row.append(tools);
       });
 
-      const apply = (kind) => {
+      const filterOf = (button) => {
+        if (button.dataset.tool) return { type: "tool", value: button.dataset.tool };
+        if (button.dataset.kind === "all") return { type: "all" };
+        return { type: "kind", value: button.dataset.kind };
+      };
+      const isActive = (button, filter) =>
+        filter.type === "all"
+          ? button.dataset.kind === "all"
+          : filter.type === "kind"
+            ? button.dataset.kind === filter.value
+            : button.dataset.tool === filter.value;
+
+      const apply = (filter) => {
         let visible = 0;
         works.forEach((work) => {
-          const match = kind === "all" || workKinds.get(work).has(kind);
+          const match = workMatches(work, filter);
           work.hidden = !match;
           if (match) visible += 1;
-          work.querySelectorAll(".chip").forEach((chip) => {
+          chipsOf(work).forEach((chip) =>
             chip.classList.toggle(
               "dim",
-              kind !== "all" && !chip.classList.contains(kind)
-            );
-          });
+              filter.type !== "all" && !chipMatches(chip, filter)
+            )
+          );
         });
-        count.textContent = String(visible).padStart(2, "0");
-        buttons.forEach((button) =>
-          button.setAttribute("aria-pressed", String(button.dataset.kind === kind))
+        count.textContent = pad(visible);
+        bar.querySelectorAll("button").forEach((button) =>
+          button.setAttribute("aria-pressed", String(isActive(button, filter)))
         );
       };
 
-      buttons.forEach((button) =>
-        button.addEventListener("click", () => {
-          const pressed = button.getAttribute("aria-pressed") === "true";
-          apply(pressed ? "all" : button.dataset.kind);
-        })
-      );
+      bar.addEventListener("click", (event) => {
+        const row = event.target.closest(".filter-row");
+        if (!row) return;
+        const button =
+          event.target.closest(".tool-btn") || row.querySelector(".filter-btn");
+        const pressed = button.getAttribute("aria-pressed") === "true";
+        apply(pressed ? { type: "all" } : filterOf(button));
+      });
     </script>
   </body>
 </html>
