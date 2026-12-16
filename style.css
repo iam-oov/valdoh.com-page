@@ -1315,6 +1315,10 @@ p code,
   }
 }
 
+site-footer {
+  display: block;
+}
+
 .contact-centered {
   justify-content: center;
 }

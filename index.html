@@ -245,14 +245,7 @@
         </div>
       </section>
 
-      <footer class="contact contact-centered">
-        <p class="contact-note">
-          <span data-i18n="agents">I run my agents with Orca, alongside Claude Code and Antigravity CLI.</span>
-          <svg class="icon flame" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-            <path d="M12 3c.6 3.2 4.6 5.2 4.6 10a4.6 4.6 0 0 1-9.2 0c0-2.3 1.1-3.7 2.2-4.6.1 1.7.9 2.8 2 3.3-.3-2.8-.4-5.6.4-8.7Z" />
-          </svg>
-        </p>
-      </footer>
+      <site-footer></site-footer>
     </main>
     <script>
       const grid = document.getElementById("grid");
@@ -293,7 +286,6 @@
         showing: "Mostrando",
         clear: "Quitar filtro",
         private: "Privado · requiere iniciar sesión",
-        agents: "Uso Orca para mis agentes, junto con Claude Code y Antigravity CLI.",
         "desc.memodi":
           "Memoria persistente y compartida para Claude Code, Codex y Antigravity: decisiones y contexto te acompañan entre proyectos y máquinas, recuperados con búsqueda híbrida (texto + semántica) y un grafo de conocimiento.",
         "desc.modalidad":
@@ -439,5 +431,6 @@
 
       setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
     </script>
+    <script src="/site-footer.js?v=@SHA@"></script>
   </body>
 </html>

@@ -210,16 +210,7 @@
         </ol>
       </section>
 
-      <footer class="contact">
-        <p class="contact-line">
-          <a href="https://github.com/iam-oov/memodi">github.com/iam-oov/memodi</a>
-          <a href="https://memodi.valdoh.com/login" data-i18n="getKey">Get a key</a>
-        </p>
-        <span class="build"
-          >Build
-          <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@">@SHA@</a></span
-        >
-      </footer>
+      <site-footer></site-footer>
     </main>
     <script>
       const ES = {
@@ -324,5 +315,6 @@
 
       setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
     </script>
+    <script src="/site-footer.js?v=@SHA@"></script>
   </body>
 </html>
