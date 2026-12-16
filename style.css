@@ -1304,3 +1304,13 @@ p code,
     font-size: 11px;
   }
 }
+
+@media (min-width: 1024px) {
+  .memodi .home-header {
+    align-items: stretch;
+  }
+
+  .memodi .tools {
+    justify-content: space-between;
+  }
+}
