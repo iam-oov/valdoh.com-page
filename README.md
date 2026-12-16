@@ -1,17 +1,23 @@
 # valdoh.com
 
-Static site. No build step, no dependencies — plain HTML and one stylesheet.
+Static site. No build step, no dependencies — plain HTML, one stylesheet and two small scripts.
 
 ```
-index.html          landing: hero + project grid
-memodi/index.html   project detail page
-style.css           shared styles
-img/                assets
-deploy/             systemd unit for the server
+index.html                          landing: header + filterable project grid
+memodi/index.html                   project detail page
+screen-freeze-detector/index.html   project detail page
+style.css                           shared styles
+project-page.js                     detail pages: EN/ES switch, install tabs, copy buttons
+site-footer.js                      <site-footer> custom element shared by every page
+img/                                assets
+deploy/                             systemd unit for the server
 ```
 
-Adding a project is pasting one `<a class="card">` block into the grid in `index.html` and
-creating `<project>/index.html`.
+Adding a project is pasting one `<article class="work">` block into the grid in `index.html`.
+A detail page is `<project>/index.html` with `<body class="project">`, its Spanish strings in a
+`<script type="application/json" id="i18n-es">` block, and `/project-page.js` plus
+`/site-footer.js` loaded at the end. Add the new path to the stamp and check lists in
+`.github/workflows/deploy.yml`.
 
 ## Local preview
 
