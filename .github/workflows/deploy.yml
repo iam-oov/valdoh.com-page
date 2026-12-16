@@ -88,12 +88,12 @@ jobs:
           # Stamp the footer placeholder. This dirties the worktree, which the
           # reset above cleans on the next deploy, so it re-applies every time.
           SHA=$(git rev-parse --short HEAD)
-          sed -i "s|@SHA@|${SHA}|g" index.html memodi/index.html
+          sed -i "s|@SHA@|${SHA}|g" index.html memodi/index.html screen-freeze-detector/index.html
 
           # /modalidad/ gets the 200 check but no SHA stamp: its index.html is
           # synced verbatim from iam-oov/suegro-modalidad40, so it must stay
           # byte-identical to that repo's copy.
-          for path in / /memodi/ /modalidad/ /style.css; do
+          for path in / /memodi/ /screen-freeze-detector/ /modalidad/ /style.css; do
             # || true: a dead server makes curl exit nonzero, which under
             # `set -e` would abort before the message below explains why.
             CODE=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8088${path}" || true)
@@ -106,7 +106,7 @@ jobs:
 
           # The stamped footer makes the served bytes prove which commit they
           # came from — a 200 alone would still pass on a stale copy.
-          for path in / /memodi/; do
+          for path in / /memodi/ /screen-freeze-detector/; do
             curl -s "http://127.0.0.1:8088${path}" | grep -q "$SHA" || {
               echo "DEPLOY FAILED: ${path} is not serving ${SHA}"
               exit 1

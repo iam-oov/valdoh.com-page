@@ -1141,11 +1141,11 @@ p code,
   }
 }
 
-.memodi main {
+.project main {
   max-width: 1440px;
 }
 
-.memodi .split {
+.project .split {
   grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
 }
 
@@ -1243,11 +1243,11 @@ p code,
 }
 
 .headless a,
-.memodi .links a {
+.project .links a {
   color: var(--soft);
 }
 
-.memodi .links {
+.project .links {
   gap: 6px 20px;
 }
 
@@ -1290,15 +1290,15 @@ p code,
 }
 
 @media (max-width: 640px) {
-  .memodi .home-header .title {
+  .project .home-header .title {
     padding-right: 0;
   }
 
-  .memodi .home-header .lang {
+  .project .home-header .lang {
     position: static;
   }
 
-  .memodi .crumbs {
+  .project .crumbs {
     flex-wrap: nowrap;
     gap: 10px;
     font-size: 11px;
@@ -1347,4 +1347,40 @@ site-footer {
 .origin b {
   font-weight: 500;
   color: var(--accent);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line-strong);
+}
+
+.project .crumbs .title {
+  min-width: 0;
+}
+
+.panel-body .steps + .cmd,
+.panel-body .cmd + .steps {
+  margin-top: 0;
+}
+
+.features .row {
+  align-content: start;
+}
+
+.title-long {
+  font-size: clamp(26px, 3.2vw, 40px);
+}
+
+@media (min-width: 1024px) {
+  .project .crumbs {
+    flex-wrap: nowrap;
+  }
+}
+
+.project .brand {
+  max-width: none;
 }
