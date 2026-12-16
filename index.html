@@ -23,24 +23,9 @@
   <body class="home">
     <a class="skip" href="#grid" data-i18n="skip">Skip to projects</a>
     <main>
-      <header class="header home-header">
-        <div class="brand">
-          <h1 class="title">Osvaldo Hinojosa</h1>
-          <p class="role" data-i18n="role">Software Engineer · AI Agents &amp; Developer Tools</p>
-        </div>
-        <div class="tools">
-          <div class="lang" role="group" aria-label="Language">
-            <svg class="icon lang-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
-            </svg>
-            <span class="lang-track">
-              <span class="lang-thumb" aria-hidden="true"></span>
-              <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-              <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
-            </span>
-          </div>
-          <div class="pills">
+      <site-header page-title="Osvaldo Hinojosa" home>
+        <p slot="brand" class="role" data-i18n="role">Software Engineer · AI Agents &amp; Developer Tools</p>
+        <div slot="tools" class="pills">
             <a class="pill" href="mailto:osvaldo.javier14@gmail.com">
               <span data-i18n="email">Email</span>
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -61,8 +46,7 @@
               </svg>
             </a>
           </div>
-        </div>
-      </header>
+      </site-header>
 
       <section class="panel" aria-labelledby="projects-title">
         <div class="panel-head">
@@ -247,6 +231,7 @@
 
       <site-footer></site-footer>
     </main>
+    <script src="/site-header.js?v=@SHA@"></script>
     <script>
       const grid = document.getElementById("grid");
       const count = document.getElementById("count");
