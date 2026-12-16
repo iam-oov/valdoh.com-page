@@ -101,6 +101,18 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
+@media (min-width: 1024px) {
+  .home-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .home-header .role {
+    min-height: 3em;
+  }
+}
+
 .brand {
   display: flex;
   flex-direction: column;
