@@ -1306,11 +1306,11 @@ p code,
 }
 
 @media (min-width: 1024px) {
-  .memodi .home-header {
+  .home-header {
     align-items: stretch;
   }
 
-  .memodi .tools {
+  .home-header .tools {
     justify-content: space-between;
   }
 }
