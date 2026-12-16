@@ -29,18 +29,18 @@
           <p class="role" data-i18n="role">Software Engineer · AI Agents &amp; Developer Tools</p>
         </div>
         <div class="tools">
+          <div class="lang" role="group" aria-label="Language">
+            <svg class="icon lang-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+            </svg>
+            <span class="lang-track">
+              <span class="lang-thumb" aria-hidden="true"></span>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+            </span>
+          </div>
           <div class="pills">
-            <div class="lang" role="group" aria-label="Language">
-              <svg class="icon lang-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
-              </svg>
-              <span class="lang-track">
-                <span class="lang-thumb" aria-hidden="true"></span>
-                <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
-              </span>
-            </div>
             <a class="pill" href="mailto:osvaldo.javier14@gmail.com">
               <span data-i18n="email">Email</span>
               <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -245,19 +245,7 @@
         </div>
       </section>
 
-      <footer class="contact" aria-labelledby="contact-title">
-        <p class="contact-line">
-          <span class="contact-title" id="contact-title" data-i18n="contact">Get in touch</span>
-          <a href="mailto:osvaldo.javier14@gmail.com">osvaldo.javier14@gmail.com</a>
-          <a href="https://www.linkedin.com/in/osvaldohino/">LinkedIn</a>
-          <a href="https://github.com/iam-oov">GitHub</a>
-        </p>
-        <p class="contact-note" data-i18n="agents">I run my agents with Orca, alongside Claude Code and Antigravity CLI.</p>
-        <span class="build"
-          >Build
-          <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@">@SHA@</a></span
-        >
-      </footer>
+      <site-footer></site-footer>
     </main>
     <script>
       const grid = document.getElementById("grid");
@@ -298,8 +286,6 @@
         showing: "Mostrando",
         clear: "Quitar filtro",
         private: "Privado · requiere iniciar sesión",
-        contact: "Contacto",
-        agents: "Uso Orca para mis agentes, junto con Claude Code y Antigravity CLI.",
         "desc.memodi":
           "Memoria persistente y compartida para Claude Code, Codex y Antigravity: decisiones y contexto te acompañan entre proyectos y máquinas, recuperados con búsqueda híbrida (texto + semántica) y un grafo de conocimiento.",
         "desc.modalidad":
@@ -445,5 +431,6 @@
 
       setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
     </script>
+    <script src="/site-footer.js?v=@SHA@"></script>
   </body>
 </html>
