@@ -915,3 +915,66 @@ p code {
     gap: 8px 16px;
   }
 }
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  html:has(body.home) {
+    scrollbar-gutter: auto;
+  }
+
+  body.home {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .home main {
+    max-width: none;
+    height: 100dvh;
+    padding: 16px 28px;
+  }
+
+  .home .panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .home .panel-split {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .home .filter {
+    overflow-y: auto;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 0;
+    scrollbar-width: thin;
+  }
+
+  .home .filter-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 6px 10px 8px 0;
+  }
+
+  .home .filter-tools {
+    padding-left: 6px;
+  }
+
+  .home .results {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  .home .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 560px) {
+  .home .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -20,7 +20,7 @@
     />
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
-  <body>
+  <body class="home">
     <a class="skip" href="#grid" data-i18n="skip">Skip to projects</a>
     <main>
       <header class="header home-header">
@@ -78,6 +78,7 @@
           <span class="count" role="status"><strong id="count">06</strong> <span data-i18n="entries">entries</span></span>
         </div>
 
+        <div class="panel-split">
         <details class="filter" id="filter" open>
           <summary class="filter-title">
             <svg class="icon chevron" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
@@ -104,6 +105,7 @@
           </div>
         </details>
 
+        <div class="results">
         <div class="active-filter" id="active-filter" hidden>
           <span class="active-text"><span data-i18n="showing">Showing</span> <strong id="active-label"></strong></span>
           <button type="button" class="clear-btn" id="clear-filter">
@@ -240,6 +242,8 @@
                 <path d="M7 17 17 7M8 7h9v9" /></svg
             ></span>
           </a>
+        </div>
+        </div>
         </div>
       </section>
 
