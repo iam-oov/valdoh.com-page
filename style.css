@@ -1384,3 +1384,11 @@ site-footer {
 .project .brand {
   max-width: none;
 }
+
+.count a {
+  color: var(--muted);
+}
+
+.count a:hover {
+  color: var(--accent);
+}
