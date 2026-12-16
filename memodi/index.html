@@ -6,7 +6,7 @@
     <title>memodi — persistent memory for Claude Code</title>
     <meta
       name="description"
-      content="MCP server that gives Claude Code persistent memory across workspaces, projects and machines."
+      content="MCP server that gives Claude Code, Codex and Antigravity persistent memory across workspaces, projects and machines."
     />
     <link
       rel="icon"
@@ -20,36 +20,49 @@
     />
     <link rel="stylesheet" href="/style.css?v=@SHA@" />
   </head>
-  <body>
+  <body class="memodi">
     <main>
-      <header class="header">
+      <header class="header home-header">
         <div class="brand">
           <h1 class="title">memodi</h1>
-          <p class="hud">
-            Memoria Distribuida
-            <span class="hud-muted">Persistent memory for Claude Code</span>
+          <p class="role">
+            Memoria Distribuida ·
+            <span data-i18n="subtitle">Persistent memory for Claude Code, Codex and Antigravity</span>
           </p>
         </div>
         <div class="tools">
-          <a class="pill" href="/">
-            <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-            valdoh.com
-          </a>
-          <span class="build"
-            >Build
-            <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@"
-              >@SHA@</a
-            ></span
-          >
+          <div class="pills">
+            <div class="lang" role="group" aria-label="Language">
+              <svg class="icon lang-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+              </svg>
+              <span class="lang-track">
+                <span class="lang-thumb" aria-hidden="true"></span>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+              </span>
+            </div>
+            <a class="pill" href="https://github.com/iam-oov/memodi">
+              GitHub
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+            <a class="pill" href="/">
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>
+              valdoh.com
+            </a>
+          </div>
         </div>
       </header>
 
       <div class="split">
         <section class="panel" aria-labelledby="overview-title">
           <div class="panel-head">
-            <h2 class="panel-title" id="overview-title">Overview</h2>
+            <h2 class="panel-title" id="overview-title" data-i18n="overview">Overview</h2>
             <span class="count">MIT</span>
           </div>
           <div class="panel-body">
@@ -61,19 +74,26 @@
               height="539"
             />
             <p class="lede">
-              <strong>Memoria Distribuida</strong> — MCP server that gives Claude
-              Code persistent memory across workspaces, projects and machines. It
-              saves decisions, bugs and discoveries proactively and recalls them
-              by keyword, semantics or graph, with no extra LLM calls.
+              <strong>Memoria Distribuida</strong> —
+              <span data-i18n="lede"
+                >MCP server that gives Claude Code, Codex and Antigravity persistent memory
+                across workspaces, projects and machines. It saves decisions, bugs and
+                discoveries proactively and recalls them by keyword, semantics or graph,
+                with no extra LLM calls.</span
+              >
             </p>
             <ul class="chips">
               <li class="chip k-language">Python</li>
               <li class="chip k-ai">MCP</li>
               <li class="chip k-data">PostgreSQL</li>
               <li class="chip k-data">pgvector</li>
+              <li class="chip k-data">Apache AGE</li>
+              <li class="chip k-ai">fastembed</li>
             </ul>
             <p class="links">
               <a href="https://github.com/iam-oov/memodi">github.com/iam-oov/memodi</a>
+              <a href="https://github.com/iam-oov/memodi/releases" data-i18n="releases">Releases</a>
+              <a href="https://memodi.valdoh.com/login" data-i18n="getKey">Get a key</a>
             </p>
           </div>
         </section>
@@ -81,57 +101,230 @@
         <div class="stack">
           <section class="panel" aria-labelledby="install-title">
             <div class="panel-head">
-              <h2 class="panel-title" id="install-title">Install</h2>
+              <h2 class="panel-title" id="install-title" data-i18n="install">Install</h2>
+              <div class="tabs" role="tablist" aria-label="Client">
+                <button type="button" class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude Code</button>
+                <button type="button" class="tab" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
+                <button type="button" class="tab" role="tab" id="tab-agy" aria-controls="panel-agy" aria-selected="false" tabindex="-1">Antigravity</button>
+              </div>
             </div>
-            <div class="panel-body">
-              <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install.sh | sh</code></pre>
-              <p class="note">
-                Then restart Claude Code and run <code>/memodi:start</code> in the
-                folder that holds your repos. That folder becomes a workspace, and
-                every repo under it shares its memory.
-              </p>
-            </div>
-          </section>
 
-          <section class="panel" aria-labelledby="features-title">
-            <div class="panel-head">
-              <h2 class="panel-title" id="features-title">What does memodi do?</h2>
-              <span class="count"><strong>03</strong> features</span>
+            <div class="panel-body tabpanel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+              <div class="cmd">
+                <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install.sh | sh</code></pre>
+                <button type="button" class="copy-btn" data-i18n="copy">Copy</button>
+              </div>
+              <ol class="steps">
+                <li data-i18n-html="stepLogin">Log in with Google in the browser tab that opens; the key reaches the installer on its own, nothing to paste.</li>
+                <li data-i18n-html="claudeRestart">Reload your shell (<code>source ~/.zshrc</code>) or open a new terminal, then restart Claude Code.</li>
+                <li data-i18n-html="claudeStart">Run <code>/memodi:start</code> in the folder you want it to remember.</li>
+              </ol>
             </div>
-            <ol class="rows">
-              <li class="row">
-                <span class="num" aria-hidden="true">01</span>
-                <h3 class="row-title">One memory for the whole product</h3>
-                <p class="row-text">
-                  Your product is not one repo — it's the API, the worker, the
-                  billing service. Point memodi at the folder that holds them,
-                  once. From then on the decision you made in <code>api/</code> is
-                  right there when you're working in <code>billing/</code>.
-                </p>
-              </li>
-              <li class="row">
-                <span class="num" aria-hidden="true">02</span>
-                <h3 class="row-title">Pick up exactly where you left off</h3>
-                <p class="row-text">
-                  Close a session and the next one — tomorrow, or on your other
-                  machine — opens with your pending work already on screen. The
-                  Monday "where was I?" comes pre-answered.
-                </p>
-              </li>
-              <li class="row">
-                <span class="num" aria-hidden="true">03</span>
-                <h3 class="row-title">It remembers the way you ask</h3>
-                <p class="row-text">
-                  By exact word, by idea ("didn't we solve something like this
-                  before?"), or by connection ("what breaks if I touch this?").
-                  And it saves as you work, so you never have to remember to
-                  remember.
-                </p>
-              </li>
-            </ol>
+
+            <div class="panel-body tabpanel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden>
+              <div class="cmd">
+                <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install-codex.sh | sh</code></pre>
+                <button type="button" class="copy-btn" data-i18n="copy">Copy</button>
+              </div>
+              <ol class="steps">
+                <li data-i18n-html="stepLogin">Log in with Google in the browser tab that opens; the key reaches the installer on its own, nothing to paste.</li>
+                <li data-i18n-html="codexThread">Start a new Codex thread in the folder you want it to remember.</li>
+                <li data-i18n-html="codexStart">Invoke <code>$memodi</code> and ask it to activate the workspace.</li>
+              </ol>
+            </div>
+
+            <div class="panel-body tabpanel" role="tabpanel" id="panel-agy" aria-labelledby="tab-agy" hidden>
+              <div class="cmd">
+                <pre><code>curl -sf https://raw.githubusercontent.com/iam-oov/memodi/main/install-agy.sh | sh</code></pre>
+                <button type="button" class="copy-btn" data-i18n="copy">Copy</button>
+              </div>
+              <ol class="steps">
+                <li data-i18n-html="stepLogin">Log in with Google in the browser tab that opens; the key reaches the installer on its own, nothing to paste.</li>
+                <li data-i18n-html="agySession">Start a new <code>agy</code> session in the folder you want it to remember.</li>
+                <li data-i18n-html="agyStart">Run <code>/memodi-start</code> (with a dash, not a colon).</li>
+              </ol>
+            </div>
+
+            <p class="note headless" data-i18n-html="headless">
+              No browser? Get a key at
+              <a href="https://memodi.valdoh.com/login">memodi.valdoh.com/login</a> on another
+              machine and export <code>MEMODI_API_KEY</code> before you run the installer.
+              <a href="https://github.com/iam-oov/memodi/blob/main/docs/headless-clients.md">Headless docs</a>.
+            </p>
           </section>
         </div>
       </div>
+
+      <section class="panel" aria-labelledby="features-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="features-title" data-i18n="features">What does memodi do?</h2>
+          <span class="count"><strong>06</strong> <span data-i18n="featuresCount">features</span></span>
+        </div>
+        <ol class="rows features">
+          <li class="row">
+            <span class="num" aria-hidden="true">01</span>
+            <h3 class="row-title" data-i18n="f1t">One memory, three agents</h3>
+            <p class="row-text" data-i18n="f1">
+              Claude Code, Codex and Antigravity read and write the same memory. Start a
+              decision in one, pick it up in another.
+            </p>
+          </li>
+          <li class="row">
+            <span class="num" aria-hidden="true">02</span>
+            <h3 class="row-title" data-i18n="f2t">One memory for the whole product</h3>
+            <p class="row-text" data-i18n="f2">
+              Register the folder that holds your repos once, and every repo under it
+              shares the same memory, including Git worktrees and repos you clone later.
+            </p>
+          </li>
+          <li class="row">
+            <span class="num" aria-hidden="true">03</span>
+            <h3 class="row-title" data-i18n="f3t">Pick up where you left off, on any machine</h3>
+            <p class="row-text" data-i18n="f3">
+              Each session closes with a summary, and the next one opens with your open
+              todos and next steps on screen, on this machine or on your other one.
+            </p>
+          </li>
+          <li class="row">
+            <span class="num" aria-hidden="true">04</span>
+            <h3 class="row-title" data-i18n="f4t">Search by word, by idea, by connection</h3>
+            <p class="row-text" data-i18n="f4">
+              Hybrid keyword + semantic search (multilingual, English and Spanish), fused
+              with RRF, plus a knowledge graph to recall what you saved.
+            </p>
+          </li>
+          <li class="row">
+            <span class="num" aria-hidden="true">05</span>
+            <h3 class="row-title" data-i18n="f5t">What breaks if I touch this?</h3>
+            <p class="row-text" data-i18n-html="f5">
+              Cross-repo dependency and transitive impact queries on the knowledge graph.
+              Writing <code>[[topic-key]]</code> in a note links it automatically.
+            </p>
+          </li>
+          <li class="row">
+            <span class="num" aria-hidden="true">06</span>
+            <h3 class="row-title" data-i18n="f6t">Todos that survive the session</h3>
+            <p class="row-text" data-i18n="f6">
+              Todos carry their plan and an expiring claim, so two sessions never take the
+              same task and another machine can resume it mid-plan.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <footer class="contact">
+        <p class="contact-line">
+          <a href="https://github.com/iam-oov/memodi">github.com/iam-oov/memodi</a>
+          <a href="https://memodi.valdoh.com/login" data-i18n="getKey">Get a key</a>
+        </p>
+        <span class="build"
+          >Build
+          <a href="https://github.com/iam-oov/valdoh.com-page/commit/@SHA@">@SHA@</a></span
+        >
+      </footer>
     </main>
+    <script>
+      const ES = {
+        subtitle: "Memoria persistente para Claude Code, Codex y Antigravity",
+        overview: "Resumen",
+        lede:
+          "Servidor MCP que da a Claude Code, Codex y Antigravity memoria persistente entre espacios de trabajo, proyectos y máquinas. Guarda decisiones, bugs y descubrimientos de forma proactiva y los recupera por palabra clave, por significado o por grafo, sin llamadas extra a un LLM.",
+        releases: "Versiones",
+        getKey: "Obtener una clave",
+        install: "Instalación",
+        copy: "Copiar",
+        copied: "Copiado",
+        stepLogin:
+          "Inicia sesión con Google en la pestaña que se abre; la clave llega sola al instalador, sin copiar ni pegar.",
+        claudeRestart:
+          "Recarga tu shell (<code>source ~/.zshrc</code>) o abre una terminal nueva, y reinicia Claude Code.",
+        claudeStart: "Ejecuta <code>/memodi:start</code> en la carpeta que quieres que recuerde.",
+        codexThread: "Abre un hilo nuevo de Codex en la carpeta que quieres que recuerde.",
+        codexStart: "Invoca <code>$memodi</code> y pídele que active el espacio de trabajo.",
+        agySession: "Abre una sesión nueva de <code>agy</code> en la carpeta que quieres que recuerde.",
+        agyStart: "Ejecuta <code>/memodi-start</code> (con guion, no con dos puntos).",
+        headless:
+          '¿Sin navegador? Obtén una clave en <a href="https://memodi.valdoh.com/login">memodi.valdoh.com/login</a> desde otra máquina y exporta <code>MEMODI_API_KEY</code> antes de ejecutar el instalador. <a href="https://github.com/iam-oov/memodi/blob/main/docs/headless-clients.md">Documentación para clientes sin navegador</a>.',
+        features: "¿Qué hace memodi?",
+        featuresCount: "funciones",
+        f1t: "Una memoria, tres agentes",
+        f1: "Claude Code, Codex y Antigravity leen y escriben la misma memoria. Una decisión tomada en uno está disponible en los otros.",
+        f2t: "Una memoria para todo el producto",
+        f2: "Registra una vez la carpeta que contiene tus repos y todos comparten la misma memoria, incluidos los worktrees de Git y los repos que clones después.",
+        f3t: "Retoma donde lo dejaste, en cualquier máquina",
+        f3: "Cada sesión cierra con un resumen y la siguiente abre con tus pendientes y próximos pasos en pantalla, en esta máquina o en la otra.",
+        f4t: "Busca por palabra, por idea o por conexión",
+        f4: "Búsqueda híbrida por palabra clave y semántica (multilingüe, inglés y español), combinada con RRF, más un grafo de conocimiento.",
+        f5t: "¿Qué se rompe si toco esto?",
+        f5: "Consultas de dependencias entre repos e impacto transitivo sobre el grafo de conocimiento. Escribir <code>[[topic-key]]</code> en una nota crea el enlace automáticamente.",
+        f6t: "Pendientes que sobreviven a la sesión",
+        f6: "Cada pendiente guarda su plan y un reclamo con vencimiento: dos sesiones nunca toman la misma tarea y otra máquina puede retomarla a mitad del plan.",
+        meta: "Servidor MCP que da a Claude Code, Codex y Antigravity memoria persistente entre espacios de trabajo, proyectos y máquinas.",
+      };
+      const textNodes = [...document.querySelectorAll("[data-i18n]")];
+      const htmlNodes = [...document.querySelectorAll("[data-i18n-html]")];
+      const metaDescription = document.querySelector('meta[name="description"]');
+      const EN = {
+        ...Object.fromEntries(textNodes.map((el) => [el.dataset.i18n, el.textContent.trim()])),
+        ...Object.fromEntries(htmlNodes.map((el) => [el.dataset.i18nHtml, el.innerHTML.trim()])),
+        copied: "Copied",
+        meta: metaDescription.content,
+      };
+      const dictionaries = { en: EN, es: ES };
+      let lang = "en";
+      const t = (key) => dictionaries[lang][key];
+
+      const setLanguage = (next) => {
+        lang = next;
+        document.documentElement.lang = next;
+        textNodes.forEach((el) => (el.textContent = t(el.dataset.i18n)));
+        htmlNodes.forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+        metaDescription.content = t("meta");
+        document.querySelectorAll(".lang-btn").forEach((button) =>
+          button.setAttribute("aria-pressed", String(button.dataset.lang === next))
+        );
+        localStorage.setItem("lang", next);
+      };
+
+      document.querySelector(".lang").addEventListener("click", (event) => {
+        const button = event.target.closest(".lang-btn");
+        if (button) setLanguage(button.dataset.lang);
+      });
+
+      const tabs = [...document.querySelectorAll(".tab")];
+      const selectTab = (tab) => {
+        tabs.forEach((other) => {
+          const selected = other === tab;
+          other.setAttribute("aria-selected", String(selected));
+          other.tabIndex = selected ? 0 : -1;
+          document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+        });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+          if (!step) return;
+          const next = tabs[(index + step + tabs.length) % tabs.length];
+          selectTab(next);
+          next.focus();
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const command = button.closest(".cmd").querySelector("code").textContent;
+          await navigator.clipboard.writeText(command);
+          button.textContent = t("copied");
+          button.classList.add("is-copied");
+          setTimeout(() => {
+            button.textContent = t("copy");
+            button.classList.remove("is-copied");
+          }, 1500);
+        })
+      );
+
+      setLanguage(localStorage.getItem("lang") === "es" ? "es" : "en");
+    </script>
   </body>
 </html>
