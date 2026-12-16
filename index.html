@@ -87,6 +87,9 @@
             <span data-i18n="filter">Filter by stack</span>
           </summary>
           <div class="filter-options" role="group" aria-label="Filter by stack">
+            <div class="filter-row filter-all">
+              <button type="button" class="filter-btn" data-kind="all" aria-pressed="true"><span class="filter-name"><span data-i18n="cat.all">All</span></span></button>
+            </div>
             <div class="filter-row k-language">
               <button type="button" class="filter-btn" data-kind="k-language" aria-pressed="false"><span class="filter-name"><span data-i18n="cat.language">Language</span></span></button>
             </div>
@@ -287,6 +290,7 @@
         projects: "Proyectos",
         entries: "entradas",
         filter: "Filtrar por tecnología",
+        "cat.all": "Todos",
         "cat.language": "Lenguaje",
         "cat.platform": "Plataforma",
         "cat.data": "Datos",
@@ -333,12 +337,16 @@
       bar.querySelectorAll(".filter-row").forEach((row) => {
         const button = row.querySelector(".filter-btn");
         const kind = button.dataset.kind;
-        const total = works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
+        const total =
+          kind === "all"
+            ? works.length
+            : works.filter((work) => workMatches(work, { type: "kind", value: kind })).length;
         const badge = document.createElement("span");
         badge.className = "filter-count";
         badge.textContent = pad(total);
         button.querySelector(".filter-name").append(badge);
 
+        if (kind === "all") return;
         const tools = document.createElement("div");
         tools.className = "filter-tools";
         toolsOfKind(kind).forEach((tool) => {
@@ -353,16 +361,19 @@
         row.append(tools);
       });
 
-      const filterOf = (button) =>
-        button.dataset.tool
-          ? { type: "tool", value: button.dataset.tool }
-          : { type: "kind", value: button.dataset.kind };
+      const filterOf = (button) => {
+        if (button.dataset.tool) return { type: "tool", value: button.dataset.tool };
+        if (button.dataset.kind === "all") return ALL;
+        return { type: "kind", value: button.dataset.kind };
+      };
       const labelOf = (filter) =>
         filter.type === "tool"
           ? filter.value
           : bar.querySelector(`[data-kind="${filter.value}"] .filter-name`).firstChild.textContent;
       const isActive = (button, filter) =>
-        filter.type === "kind"
+        filter.type === "all"
+          ? button.dataset.kind === "all"
+          : filter.type === "kind"
           ? button.dataset.kind === filter.value
           : filter.type === "tool" && button.dataset.tool === filter.value;
 

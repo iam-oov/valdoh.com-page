@@ -611,6 +611,14 @@ main {
   border: 1px solid var(--line);
 }
 
+.filter-all {
+  --c: #737373;
+}
+
+.filter-all .filter-name::before {
+  display: none;
+}
+
 .filter-row {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
