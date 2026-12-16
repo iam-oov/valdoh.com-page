@@ -965,3 +965,17 @@ p code {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+@media (min-width: 641px) {
+  .filter-title {
+    cursor: default;
+  }
+
+  .filter-title:hover {
+    color: var(--muted);
+  }
+
+  .filter-title .chevron {
+    display: none;
+  }
+}

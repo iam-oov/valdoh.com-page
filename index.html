@@ -321,7 +321,14 @@
       let lang = "en";
       const t = (key) => dictionaries[lang][key];
 
-      if (!matchMedia("(min-width: 641px)").matches) filterBox.open = false;
+      const wide = matchMedia("(min-width: 641px)");
+      filterBox.open = wide.matches;
+      wide.addEventListener("change", () => {
+        if (wide.matches) filterBox.open = true;
+      });
+      filterBox.querySelector("summary").addEventListener("click", (event) => {
+        if (wide.matches) event.preventDefault();
+      });
 
       bar.querySelectorAll(".filter-row").forEach((row) => {
         const button = row.querySelector(".filter-btn");
