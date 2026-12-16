@@ -155,6 +155,59 @@ main {
   text-decoration: none;
 }
 
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 16px 30px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.contact-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-mail {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: clamp(16px, 4.2vw, 32px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-links a {
+  color: var(--soft);
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+}
+
 .build {
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -753,6 +806,10 @@ p code {
 }
 
 @media (max-width: 640px) {
+  .pills {
+    justify-content: flex-start;
+  }
+
   .tools {
     flex-direction: row;
     flex-wrap: wrap;
