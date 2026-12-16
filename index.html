@@ -51,10 +51,24 @@
       <section class="panel" aria-labelledby="projects-title">
         <div class="panel-head">
           <h2 class="panel-title" id="projects-title">Projects</h2>
-          <span class="count"><strong>05</strong> entries</span>
+          <span class="count"><strong id="count">06</strong> entries</span>
         </div>
 
-        <div class="grid">
+        <div class="filter" role="group" aria-labelledby="filter-title">
+          <h3 class="filter-title" id="filter-title">
+            Stack key <span class="filter-hint">Click to filter</span>
+          </h3>
+          <div class="filter-options">
+            <button type="button" class="filter-btn filter-all" data-kind="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn k-language" data-kind="k-language" aria-pressed="false">Language</button>
+            <button type="button" class="filter-btn k-runtime" data-kind="k-runtime" aria-pressed="false">Runtime</button>
+            <button type="button" class="filter-btn k-data" data-kind="k-data" aria-pressed="false">Data</button>
+            <button type="button" class="filter-btn k-ai" data-kind="k-ai" aria-pressed="false">AI</button>
+            <button type="button" class="filter-btn k-library" data-kind="k-library" aria-pressed="false">Library</button>
+          </div>
+        </div>
+
+        <div class="grid" id="grid">
           <a class="work" href="/memodi/">
             <h3 class="work-name"><span class="num" aria-hidden="true">01</span>memodi</h3>
             <p class="work-desc">
@@ -161,18 +175,75 @@
             ></span>
           </a>
 
-          <div class="key">
-            <h3 class="key-title">Stack key</h3>
+          <a class="work" href="https://github.com/iam-oov/screen-freeze-detector">
+            <h3 class="work-name"><span class="num" aria-hidden="true">06</span>Screen Freeze Detector</h3>
+            <p class="work-desc">
+              Desktop app that watches regions of your screen and alerts you
+              when one stops changing — with Telegram as a remote control to
+              reply to a stalled terminal session from your phone.
+            </p>
             <ul class="chips">
-              <li class="chip k-language">Language</li>
-              <li class="chip k-runtime">Runtime</li>
-              <li class="chip k-data">Data</li>
-              <li class="chip k-ai">AI</li>
-              <li class="chip k-library">Library</li>
+              <li class="chip k-runtime">Electron</li>
+              <li class="chip k-language">TypeScript</li>
+              <li class="chip k-library">Telegram Bot API</li>
             </ul>
-          </div>
+            <span class="dest"
+              >github.com/iam-oov/screen-freeze-detector
+              <svg class="icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" /></svg
+            ></span>
+          </a>
         </div>
       </section>
     </main>
+    <script>
+      const grid = document.getElementById("grid");
+      const count = document.getElementById("count");
+      const works = [...grid.querySelectorAll(".work")];
+      const buttons = [...document.querySelectorAll(".filter-btn")];
+      const kindsOf = (work) =>
+        new Set([...work.querySelectorAll(".chip")].flatMap((chip) =>
+          [...chip.classList].filter((name) => name.startsWith("k-"))
+        ));
+      const workKinds = new Map(works.map((work) => [work, kindsOf(work)]));
+
+      buttons.forEach((button) => {
+        const kind = button.dataset.kind;
+        const total =
+          kind === "all"
+            ? works.length
+            : works.filter((work) => workKinds.get(work).has(kind)).length;
+        const badge = document.createElement("span");
+        badge.className = "filter-count";
+        badge.textContent = String(total).padStart(2, "0");
+        button.append(badge);
+      });
+
+      const apply = (kind) => {
+        let visible = 0;
+        works.forEach((work) => {
+          const match = kind === "all" || workKinds.get(work).has(kind);
+          work.hidden = !match;
+          if (match) visible += 1;
+          work.querySelectorAll(".chip").forEach((chip) => {
+            chip.classList.toggle(
+              "dim",
+              kind !== "all" && !chip.classList.contains(kind)
+            );
+          });
+        });
+        count.textContent = String(visible).padStart(2, "0");
+        buttons.forEach((button) =>
+          button.setAttribute("aria-pressed", String(button.dataset.kind === kind))
+        );
+      };
+
+      buttons.forEach((button) =>
+        button.addEventListener("click", () => {
+          const pressed = button.getAttribute("aria-pressed") === "true";
+          apply(pressed ? "all" : button.dataset.kind);
+        })
+      );
+    </script>
   </body>
 </html>
