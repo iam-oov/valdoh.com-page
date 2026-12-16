@@ -632,14 +632,6 @@ main {
   background: color-mix(in srgb, var(--c) 12%, transparent);
 }
 
-.filter-row.is-total {
-  cursor: default;
-}
-
-.filter-row.is-total:hover {
-  background: transparent;
-}
-
 .filter-row:has(> .filter-btn[aria-pressed="true"]) {
   background: color-mix(in srgb, var(--c) 22%, transparent);
 }
@@ -656,11 +648,6 @@ main {
   text-align: left;
   text-transform: uppercase;
   cursor: pointer;
-}
-
-.filter-btn:disabled {
-  color: var(--text);
-  cursor: default;
 }
 
 .filter-name {

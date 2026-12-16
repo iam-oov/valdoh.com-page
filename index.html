@@ -310,14 +310,12 @@
         "desc.sfd":
           "App de escritorio que vigila zonas de tu pantalla y te avisa cuando una deja de cambiar, con Telegram como control remoto para responder desde el teléfono a una sesión de terminal detenida.",
         meta: "Osvaldo Hinojosa — Ingeniero de software que construye agentes de IA y herramientas para desarrolladores.",
-        everyProject: "Todos los proyectos usan uno",
       };
       const translatable = [...document.querySelectorAll("[data-i18n]")];
       const metaDescription = document.querySelector('meta[name="description"]');
       const EN = {
         ...Object.fromEntries(translatable.map((el) => [el.dataset.i18n, el.textContent.trim()])),
         meta: metaDescription.content,
-        everyProject: "Every project uses one",
       };
       const dictionaries = { en: EN, es: ES };
       let lang = "en";
@@ -333,11 +331,6 @@
         badge.className = "filter-count";
         badge.textContent = pad(total);
         button.querySelector(".filter-name").append(badge);
-        if (total === works.length) {
-          button.disabled = true;
-          button.dataset.titleKey = "everyProject";
-          row.classList.add("is-total");
-        }
 
         const tools = document.createElement("div");
         tools.className = "filter-tools";
@@ -389,7 +382,6 @@
         const row = event.target.closest(".filter-row");
         if (!row) return;
         const button = event.target.closest(".tool-btn") || row.querySelector(".filter-btn");
-        if (button.disabled) return;
         const pressed = button.getAttribute("aria-pressed") === "true";
         apply(pressed ? ALL : filterOf(button));
       });
@@ -400,7 +392,6 @@
         document.documentElement.lang = next;
         translatable.forEach((el) => (el.textContent = t(el.dataset.i18n)));
         metaDescription.content = t("meta");
-        bar.querySelectorAll("[data-title-key]").forEach((el) => (el.title = t(el.dataset.titleKey)));
         document.querySelectorAll(".lang-btn").forEach((button) =>
           button.setAttribute("aria-pressed", String(button.dataset.lang === next))
         );
